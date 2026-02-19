@@ -29,6 +29,15 @@ AI-assisted study workspace built with Vite + React. Generate summaries, cycle t
 - `npm run preview` – Serve the built files locally.
 - `npm run lint` – Run ESLint over the source.
 
+## Deployment (Render)
+Render can deploy StudyBuddy as a static site using the configuration in [render.yaml](../render.yaml):
+
+1. Commit and push the latest code to GitHub (Render pulls directly from your repository).
+2. In the Render dashboard, click **New → Blueprint** and point it at your repository; Render auto-detects [render.yaml](../render.yaml).
+3. Review the generated service details. The blueprint uses `cd studybuddy && npm install && npm run build` for the build step and publishes the `studybuddy/dist` directory.
+4. Click **Apply** to provision the static site. Render will run the build, host the assets, and add the SPA rewrite rule (`/* → /index.html`).
+5. On subsequent pushes to the tracked branch, Render will rebuild and redeploy automatically.
+
 ## Study Session Logging
 The Session Recorder card (Study page) stores the latest 50 entries in `localStorage` under the key `studybuddy.sessions.v1`. Each entry includes:
 - Topic or goal you focused on

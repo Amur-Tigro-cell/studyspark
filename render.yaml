@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: studyspark-static
+    env: static
+    plan: free
+    buildCommand: cd studybuddy && npm install && npm run build
+    staticPublishPath: studybuddy/dist
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
